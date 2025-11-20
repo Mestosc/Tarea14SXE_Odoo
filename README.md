@@ -50,3 +50,16 @@ VALUES
 Estos son los datos una vez introducidos en la base de datos
 
 ![Muestra de como son los datos una vez introducidos](image-3.png)
+
+## Apartado 3
+Aqui hay que hacer una consulta de todos los elementos ordenados por fecha
+
+Para que me salgan primero las fechas más recientes hago esto
+
+```sql
+select * from empresasfct order by fechacontacto desc;
+```
+
+Al hacer la consulta aparece esto
+
+![Resultado de la consulta de ver empresasFct con criterios](image-4.png)

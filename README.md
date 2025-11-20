@@ -3,7 +3,9 @@ Esta es la tarea 14 de Odoo
 
 ## Activacion de modulos requeridos
 ![Imagen despues de darle al boton de facturacion](image.png)
+
 Tal y como se puede ver aqui ya estan activados los modulos requeridos y ya se hace con los datos de demo
+
 ![Prueba modulos activados](image-1.png)
 
 ## Apartado 1
@@ -19,5 +21,32 @@ create table EmpresasFCT(
 );
 ```
 Con esto podemos confirmar que se ha creado la tabla de forma correcta
+
 ![Muestra de la tabla en pgadmin](image-2.png)
 
+## Apartado 2
+Creacion de una serie de empresas en la tabla de EmpresasFCT
+```sql
+INSERT INTO empresasfct (nombre, quiereAlumnos, numAlumnos, fechaContacto)
+VALUES 
+('TechSolutions S.L.', true, 3, '2025-01-15');
+
+INSERT INTO empresasfct (nombre, quiereAlumnos, numAlumnos, fechaContacto)
+VALUES 
+('LogiTrans Servicios', false, 0, '2025-02-03');
+
+INSERT INTO empresasfct (nombre, quiereAlumnos, numAlumnos, fechaContacto)
+VALUES 
+('Innovación Digital SA', true, 2, '2025-03-21');
+
+INSERT INTO empresasfct (nombre, quiereAlumnos, numAlumnos, fechaContacto)
+VALUES 
+('GlobalFoods Export', false, 0, '2025-04-10');
+
+INSERT INTO empresasfct (nombre, quiereAlumnos, numAlumnos, fechaContacto)
+VALUES 
+('SoftDev Canarias', true, 1, '2025-02-28');
+```
+Estos son los datos una vez introducidos en la base de datos
+
+![Muestra de como son los datos una vez introducidos](image-3.png)

@@ -71,3 +71,13 @@ Obtencion de informacion sobre Contactos con nombre y nombre comercial de la emp
 ```sql
 select name,commercial_company_name from res_partner where city != 'Tracy' order by commercial_company_name;
 ```
+
+![Muestra de como es la consulta](image-5.png)
+
+## Apartado 5
+
+Obtener empresas proveedoras que han emitido algun reembolso
+
+```sql
+select rp.name,am.name,am.invoice_date,am.amount_total,am.amount_untaxed from account_move am join res_partner rp on am.partner_id = rp.id where am.move_type = 'in_refund';
+```

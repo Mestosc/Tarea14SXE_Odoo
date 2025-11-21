@@ -63,3 +63,11 @@ select * from empresasfct order by fechacontacto desc;
 Al hacer la consulta aparece esto
 
 ![Resultado de la consulta de ver empresasFct con criterios](image-4.png)
+
+## Apartado 4
+
+Obtencion de informacion sobre Contactos con nombre y nombre comercial de la empresa, con ciudad que no sea Tracy
+
+```sql
+select name,commercial_company_name from res_partner where city != 'Tracy' order by commercial_company_name;
+```

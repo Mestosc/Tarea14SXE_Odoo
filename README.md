@@ -79,7 +79,7 @@ select name,commercial_company_name from res_partner where city != 'Tracy' order
 Obtener empresas proveedoras que han emitido algun reembolso
 
 ```sql
-select rp.name,am.name,am.invoice_date,am.amount_total,am.amount_untaxed from account_move am join res_partner rp on am.partner_id = rp.id where am.move_type = 'in_refund';
+select rp.name,am.name,am.invoice_date,am.amount_untaxed from account_move am join res_partner rp on am.partner_id = rp.id where am.move_type = 'in_refund';
 ```
 
 ## Apartado 6
@@ -89,6 +89,8 @@ Obtener un listado de empresas clientes
 ```sql
 select rp.name, count(am.id),sum(am.amount_untaxed) from res_partner rp join account_move am on am.partner_id = rp.id where am.move_type='out_invoice' and am.state = 'posted' group by rp.id,rp.name having count(am.id)>2;
 ```
+
+![imagen del resultado de la consulta](image-8.png)
 
 ## Apartado 7
 

@@ -82,6 +82,8 @@ Obtener empresas proveedoras que han emitido algun reembolso
 select rp.name,am.name,am.invoice_date,am.amount_untaxed from account_move am join res_partner rp on am.partner_id = rp.id where am.move_type = 'in_refund';
 ```
 
+![resultado de la consulta](image-9.png)
+
 ## Apartado 6
 
 Obtener un listado de empresas clientes 

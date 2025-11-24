@@ -81,3 +81,20 @@ Obtener empresas proveedoras que han emitido algun reembolso
 ```sql
 select rp.name,am.name,am.invoice_date,am.amount_total,am.amount_untaxed from account_move am join res_partner rp on am.partner_id = rp.id where am.move_type = 'in_refund';
 ```
+
+## Apartado 6
+
+Obtener un listado de empresas clientes 
+
+```sql
+select 
+```
+
+## Apartado 7
+
+Actualzar correo electronico @bilbao.example.com a @bilbao.bizkaia.neus, para eso usamos la siguiente consulta sql,
+![correos de bilbao.example.com](image-6.png)
+```sql
+UPDATE res_partner SET email = regexp_replace(email, '@.*$', '@bilbao.bizkaia.neus') where email like '%bilbao.example.com'
+```
+![resultado consulta actualizar](image-7.png)

@@ -87,7 +87,7 @@ select rp.name,am.name,am.invoice_date,am.amount_total,am.amount_untaxed from ac
 Obtener un listado de empresas clientes 
 
 ```sql
-select 
+select rp.name, count(am.id),sum(am.amount_untaxed) from res_partner rp join account_move am on am.partner_id = rp.id where am.move_type='out_invoice' and am.state = 'posted' group by rp.id,rp.name having count(am.id)>2;
 ```
 
 ## Apartado 7
@@ -97,4 +97,5 @@ Actualzar correo electronico @bilbao.example.com a @bilbao.bizkaia.neus, para es
 ```sql
 UPDATE res_partner SET email = regexp_replace(email, '@.*$', '@bilbao.bizkaia.neus') where email like '%bilbao.example.com'
 ```
+Esta parte de ```regexp_replace``` me lo dio una IA ya que buscaba como hacer que al actualizar reemplazara solo la parte que queria de lo que ya habia ya que aunque ene este caso los emails eran info@bilbao.example.com no siempre tiene por que ser info así que esto proporciona un metodo más robusto para hacer la actualizacion de datos
 ![resultado consulta actualizar](image-7.png)
